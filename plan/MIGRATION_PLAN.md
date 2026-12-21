@@ -591,10 +591,20 @@ Dan vraagt Claude aan de gebruiker:
 
 Op basis van het antwoord kiest Claude de juiste basis voor de nieuwe branch.
 
-**Regels:**
-- Claude maakt **nooit** een branch aan zonder expliciete toestemming
-- Claude start **nooit** een nieuwe fase zonder toestemming
-- Claude pusht **nooit** zonder toestemming
+**Toestemming vereist voor:**
+- Branch aanmaken
+- Commits (ook tussentijdse)
+- Pushen naar remote
+- MR aanmaken via `glab`
+- Starten van een nieuwe fase
+
+**Geen toestemming nodig voor:**
+- Bestanden lezen en doorzoeken
+- Bestanden migreren (SCSS, TSX)
+- Tests schrijven
+- TypeScript-fouten fixen
+- `yarn test` draaien
+
 - De gebruiker beheert zelf de MR-review en merge — Claude geeft aan wanneer de MR open kan
 
 **Aan het einde:** één PR van `css-modules-migration` → `develop`.

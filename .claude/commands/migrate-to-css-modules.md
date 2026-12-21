@@ -63,7 +63,21 @@ Migreer het huidige project naar CSS Modules. Volg het volledige migratieplan st
 
 ## Git-strategie
 
-Vraag altijd toestemming voor git-acties. Doe dit in volgorde:
+**Toestemming vereist voor:**
+- Branch aanmaken
+- Commits (ook tussentijdse)
+- Pushen naar remote
+- MR aanmaken via `glab`
+- Starten van een nieuwe fase
+
+**Geen toestemming nodig voor:**
+- Bestanden lezen en doorzoeken
+- Bestanden migreren (SCSS, TSX)
+- Tests schrijven
+- TypeScript-fouten fixen
+- `yarn test` draaien
+
+Doe git-acties in deze volgorde:
 
 1. Vraag: "Mag ik de centrale branch `css-modules-migration` aanmaken vanaf `develop`?"
 2. Per fase: controleer of de vorige fase-branch al gemerged is:
@@ -134,10 +148,10 @@ Migreer dit component volledig. Rapporteer wat je leert. Stop als er complicatie
 ### Fase 1 t/m 5
 
 Voer elke fase uit in volgorde. Per fase:
-1. Vraag toestemming voor branch aanmaken
-2. Migreer alle componenten van die fase
-3. Schrijf Jest-test per component
-4. Verifieer visueel (browser + DevTools)
-5. Push branch
-6. Vraag toestemming → maak MR aan via `glab mr create` met concrete beschrijving
+1. Vraag toestemming voor branch aanmaken → wacht op ja
+2. Migreer alle componenten van die fase — geen toestemming nodig per component
+3. Schrijf Jest-test per component — geen toestemming nodig
+4. Verifieer visueel (browser + DevTools) — geen toestemming nodig
+5. Vraag toestemming voor pushen → wacht op ja
+6. Vraag toestemming voor MR aanmaken → maak MR aan via `glab mr create` met concrete beschrijving
 7. Wacht tot gebruiker de MR gemerged heeft of groen licht geeft voor de volgende fase
