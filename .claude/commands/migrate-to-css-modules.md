@@ -183,7 +183,7 @@ Voor elk component:
 2. Root classname → `styles.component` (geen varianten) of `styles.base` (wel varianten)
 3. BEM children flatten: `Component__title` → `styles.title`
 4. Nesting voor scoping verwijderen (pseudo-classes en media queries mogen blijven)
-5. `className` prop → `layoutClassName` prop
+5. `className` prop → controleer eerst of `className` ergens doorgegeven wordt aan dit component. Zo niet: prop gewoon verwijderen. Zo ja: hernoemen naar `layoutClassName`.
 6. **Bij varianten:** voeg `variant` prop toe aan JSX + TypeScript type + lookup-object:
    ```tsx
    const variantClasses: Record<MyVariant, string> = {
