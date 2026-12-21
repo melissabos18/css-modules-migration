@@ -1,0 +1,138 @@
+---
+name: migrate-to-css-modules
+version: 1.0.0
+description: Migreert een @uncinc React-project van globale SCSS naar CSS Modules. Voert scan, dry run en alle migratiefasen uit per afhankelijkheidslaag.
+---
+
+Migreer het huidige project naar CSS Modules. Volg het volledige migratieplan stap voor stap.
+
+## Conventies (samengevat)
+
+**Naamgeving:**
+- Component zonder varianten: root = `styles.component`
+- Component met varianten (Base + Variant): basis = `styles.base`, varianten = `styles.componentPrimary`, `styles.componentInverted`, etc.
+
+**layoutClassName prop:**
+- Vervangt de `className` prop
+- Toegestaan: display, flex, flex-direction, align-items, justify-content, flex-shrink, flex-grow, flex-wrap, margin, position, top, right, bottom, left, z-index, overflow
+- Niet toegestaan: padding, color, background, font-size, font-weight, font-family, border, border-radius, opacity
+
+**Variant props:**
+- Visuele variaties via expliciete props, niet via CSS overrides van buitenaf
+- Implementeer via lookup-object voor TypeScript-veiligheid:
+  ```tsx
+  const variantClasses: Record<MyVariant, string> = {
+    primary: styles.componentPrimary,
+    inverted: styles.componentInverted,
+  };
+  ```
+
+**SCSS:**
+- `style.scss` → `style.module.scss`
+- `@import 'assets/variables'` → `@use 'assets/variables' as v`
+- `@import 'assets/mixins'` → `@use 'assets/mixins' as m`
+- Variabelen: `v.$tablet`, `v.$color--primary` etc.
+- Mixins: `m.get-spacer(4)` etc.
+- BEM-nesting voor scoping verwijderen (pseudo-classes en media queries mogen blijven)
+- Geen descendant-selectors op externe component-klassen
+
+**Z-index:**
+- Geen magische waarden (geen 999, 100 etc.)
+- Parent: `position: relative; z-index: 0`
+- Children genest binnen parent: `z-index: 1`, `z-index: 2`
+
+**State-klassen:**
+- Niet als string: `{ 'is-loading': loading }`
+- Altijd via module: `{ [styles.isLoading]: loading }`
+
+**:root in component-bestanden:**
+- Verplaatsen naar `main.scss`
+
+**@keyframes:**
+- Definieer en gebruik in hetzelfde module-bestand
+- Herbruikbare keyframes → naar `main.scss`
+
+**Kitchen-sink tussenoplossing:**
+- Maak project-level wrappers (Button, Icon, Tag, Bubble) met variant props en CSS modules
+- Gebruik `:global(.KitchenSinkClass)` alleen tijdelijk voor layout, markeer met TODO
+
+## Git-strategie
+
+Vraag altijd toestemming voor git-acties. Doe dit in volgorde:
+
+1. Vraag: "Mag ik de centrale branch `css-modules-migration` aanmaken vanaf `develop`?"
+2. Per fase: controleer of de vorige fase-branch al gemerged is:
+   - Gemerged → tak af vanaf `css-modules-migration`
+   - Nog niet gemerged → vraag: "Tak ik af vanaf de vorige fase-branch of wil je eerst mergen?"
+3. Branches: `css-modules-migration/phase-0-scan`, `css-modules-migration/phase-0-dry-run`, `css-modules-migration/phase-1-leaf-components`, `css-modules-migration/phase-2-kitchen-sink-wrappers`, `css-modules-migration/phase-3-composite-components`, `css-modules-migration/phase-4-implementations`, `css-modules-migration/phase-5-cleanup`
+4. Push altijd eerst, maak daarna de MR aan via `glab mr create` — altijd na toestemming van de gebruiker
+
+## MR aanmaken
+
+Na elke fase maakt Claude de MR automatisch aan via `glab`. Vraag eerst toestemming:
+> "Fase X is klaar en gepusht. Mag ik de MR aanmaken?"
+
+Stel de beschrijving op op basis van wat er daadwerkelijk gemigreerd is in deze fase — gebruik geen placeholders, vul alles concreet in. De MR bevat altijd:
+- **Titel**: `CSS Modules migratie — Fase X: [naam van de laag]`
+- **Wat is er gedaan?** Per gemigreerd component: wat is er precies veranderd (bijv. z-index omgezet, className prop vervangen, welke variant props toegevoegd)
+- **Hoe testen?** De exacte branch-naam, yarn-commando's en wat te controleren in DevTools
+- **Let op bij review**: specifieke aandachtspunten voor deze fase
+- **Niet meegenomen** (alleen indien van toepassing): welke componenten geblokkeerd zijn en waarom
+
+Maak de MR aan met:
+```bash
+glab mr create \
+  --title "..." \
+  --description "..." \
+  --source-branch "css-modules-migration/phase-X-naam" \
+  --target-branch "css-modules-migration" \
+  --no-editor
+```
+
+De MR staat meteen open met de beschrijving ingevuld. De gebruiker hoeft alleen nog te reviewen en mergen.
+
+**Vereiste:** `glab` moet geïnstalleerd en ingelogd zijn:
+```bash
+brew install glab
+glab auth login
+```
+
+## Foutafhandeling
+
+Bij elke fout:
+1. Meld direct: wat gaat er fout, in welk component
+2. Leg de oorzaak uit
+3. Bied oplossingen aan — fix zelf als gedekt door het plan, vraag de gebruiker als een beslissing nodig is
+4. Reverteer een component alleen na overleg, nooit stilletjes
+
+**Nooit:**
+- `// @ts-ignore` of `!important` gebruiken zonder de gebruiker te informeren
+- Een component half gemigreerd laten
+- Doorgaan als de oorzaak van een fout onduidelijk is
+
+## Stappen
+
+### Fase 0: Scan
+
+Voer de volledige projectscan uit (zie `/css-scan` voor de volledige instructies):
+- Scan op afwijkingen van het standaardplan
+- Override-inventaris
+- Dependency-analyse en faseplanning
+
+Presenteer bevindingen. Vraag hoe om te gaan met afwijkingen. Vraag goedkeuring voor de faseplanning.
+
+### Fase 0: Dry run
+
+Kies het kleinste leaf-component (< 50 regels SCSS, geen kitchen-sink overrides, heeft className prop).
+Migreer dit component volledig. Rapporteer wat je leert. Stop als er complicaties zijn die buiten het plan vallen.
+
+### Fase 1 t/m 5
+
+Voer elke fase uit in volgorde. Per fase:
+1. Vraag toestemming voor branch aanmaken
+2. Migreer alle componenten van die fase
+3. Schrijf Jest-test per component
+4. Verifieer visueel (browser + DevTools)
+5. Push branch
+6. Vraag toestemming → maak MR aan via `glab mr create` met concrete beschrijving
+7. Wacht tot gebruiker de MR gemerged heeft of groen licht geeft voor de volgende fase
