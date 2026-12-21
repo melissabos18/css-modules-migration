@@ -1,0 +1,22 @@
+@use 'assets/variables' as v;
+@use 'assets/mixins' as m;
+
+// Component zonder varianten: gebruik .component als rootclass
+.component {
+
+}
+
+// Component met varianten (Base + Variant patroon):
+// Vervang .component door .base + .componentVariantNaam
+//
+// .base {
+//   /* gedeelde basis-styling */
+// }
+//
+// .componentPrimary {
+//   /* primary variant */
+// }
+//
+// .componentInverted {
+//   /* inverted variant */
+// }
