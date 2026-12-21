@@ -439,7 +439,7 @@ Zolang de kitchen-sink nog globale CSS gebruikt, kun je die binnen een CSS modul
 ```
 
 ### SCSS `@import` → `@use` (modernisering)
-Vervang verouderde `@import 'assets/variables'` bij elke migratie. Gebruik expliciete namespaces:
+Vervang verouderde `@import 'assets/variables'` bij elke migratie naar `as v` / `as m`. Doe dit **alleen voor bestanden die je in die fase migreert** — geen retroactieve sweep door het hele project. Bestanden die nog niet gemigreerd zijn, worden bijgewerkt zodra ze aan de beurt zijn. Gebruik expliciete namespaces:
 ```scss
 @use 'assets/variables' as v;
 @use 'assets/mixins' as m;
@@ -765,6 +765,8 @@ Componenten die leaf-componenten of wrappers gebruiken.
 **Aanpak:** Vervang alle descendant-selectors op andere componenten door:
 - `layoutClassName` als het pure layout-properties zijn
 - Variant prop op het child-component als het visuele styling is
+
+**Cross-component selectors:** als een page-component (bijv. `NodeLandingPage`) de visuele styling van een child-component (bijv. `Metrics`, `Quote`) overschrijft, krijgt het child-component de variant prop. De page geeft de variant-waarde mee. De page weet niet hoe het child er visueel uitziet — alleen wélke variant er nodig is.
 
 Bij elk component: controleer ook of het deel uitmaakt van het theming-systeem (zie Aandachtspunten — theming). Zo ja: converteer naar CSS custom properties.
 
