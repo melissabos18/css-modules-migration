@@ -503,14 +503,14 @@ Eén centrale feature branch aftakken vanaf `develop`, daarna per fase een apart
 
 ```
 develop
-└── css-modules-migration                              ← centrale feature branch (eenmalig, vanaf develop)
-    ├── css-modules-migration/phase-0-scan
-    ├── css-modules-migration/phase-0-dry-run
-    ├── css-modules-migration/phase-1-leaf-components
-    ├── css-modules-migration/phase-2-kitchen-sink-wrappers
-    ├── css-modules-migration/phase-3-composite-components
-    ├── css-modules-migration/phase-4-implementations
-    └── css-modules-migration/phase-5-cleanup
+└── css-modules                                          ← centrale feature branch (eenmalig, vanaf develop)
+    ├── css-modules/phase-0-scan
+    ├── css-modules/phase-0-dry-run
+    ├── css-modules/phase-1-leaf-components
+    ├── css-modules/phase-2-kitchen-sink-wrappers
+    ├── css-modules/phase-3-composite-components
+    ├── css-modules/phase-4-implementations
+    └── css-modules/phase-5-cleanup
 ```
 
 **Claude maakt de branches zelf aan** als onderdeel van het migratieproces:
@@ -519,30 +519,30 @@ develop
 # Eenmalig bij de start (door Claude):
 git checkout develop
 git pull
-git checkout -b css-modules-migration
+git checkout -b css-modules
 
 # Bij elke fase (door Claude, voorbeeld fase 1):
-git checkout css-modules-migration
+git checkout css-modules
 git pull
-git checkout -b css-modules-migration/phase-1-leaf-components
+git checkout -b css-modules/phase-1-leaf-components
 
 # ... migratie uitvoeren ...
 
 # Na afronding fase (door Claude):
-git push -u origin css-modules-migration/phase-1-leaf-components
+git push -u origin css-modules/phase-1-leaf-components
 # → Claude vraagt de gebruiker de PR te openen:
-#   css-modules-migration/phase-1-leaf-components → css-modules-migration
+#   css-modules/phase-1-leaf-components → css-modules
 ```
 
 **Werkwijze — Claude vraagt altijd toestemming voor git-acties:**
 
 ```
-Claude: "Mag ik de centrale branch css-modules-migration aanmaken vanaf develop?"
+Claude: "Mag ik de centrale branch css-modules aanmaken vanaf develop?"
 Gebruiker: ja
 Claude: [maakt branch aan]
 
 Claude: "De scan is klaar. Mag ik beginnen met de dry run op branch
-         css-modules-migration/phase-0-dry-run?"
+         css-modules/phase-0-dry-run?"
 Gebruiker: ja
 Claude: [maakt branch aan, voert dry run uit]
 
@@ -562,7 +562,7 @@ Claude: "Fase 1 klaar. Branch gepusht. MR-beschrijving:
          - ...
 
          **Hoe testen?**
-         1. Checkout branch css-modules-migration/phase-1-leaf-components
+         1. Checkout branch css-modules/phase-1-leaf-components
          2. yarn start → controleer visueel dat de gemigreerde componenten er identiek uitzien
          3. yarn test → alle Jest tests groen
          4. DevTools → root-elementen tonen scoped classes (bijv. ArticleMetadata_component__abc12)
@@ -581,12 +581,12 @@ Claude: [controleert branchstatus — zie hieronder]
 
 Voordat Claude een nieuwe fase-branch aanmaakt, controleert hij:
 ```bash
-git branch -a | grep css-modules-migration
+git branch -a | grep css-modules
 ```
 
 Dan vraagt Claude aan de gebruiker:
-> "De vorige fase-branch (`css-modules-migration/phase-1-leaf-components`) bestaat nog — is die al gemerged in `css-modules-migration`?
-> - **Ja, gemerged** → ik tak af vanaf de bijgewerkte `css-modules-migration`
+> "De vorige fase-branch (`css-modules/phase-1-leaf-components`) bestaat nog — is die al gemerged in `css-modules`?
+> - **Ja, gemerged** → ik tak af vanaf de bijgewerkte `css-modules`
 > - **Nog niet gemerged** → ik tak af vanaf de vorige fase-branch zodat we niet hoeven te wachten"
 
 Op basis van het antwoord kiest Claude de juiste basis voor de nieuwe branch.
@@ -607,7 +607,7 @@ Op basis van het antwoord kiest Claude de juiste basis voor de nieuwe branch.
 
 - De gebruiker beheert zelf de MR-review en merge — Claude geeft aan wanneer de MR open kan
 
-**Aan het einde:** één PR van `css-modules-migration` → `develop`.
+**Aan het einde:** één PR van `css-modules` → `develop`.
 
 ---
 
@@ -860,7 +860,7 @@ Als een component er na migratie anders uitziet:
 Als een component tijdelijk niet meegenomen wordt, communiceert Claude dit expliciet:
 
 > "Ik reverteer `ComponentNaam` voor nu. Dit komt doordat [reden]. Het component staat niet in de definitieve MR van deze fase.
-> Na de MR pak ik dit op in een aparte branch: `css-modules-migration/phase-X-blockers`."
+> Na de MR pak ik dit op in een aparte branch: `css-modules/phase-X-blockers`."
 
 ```bash
 git checkout HEAD -- src/components/ProblematicComponent/
@@ -870,7 +870,7 @@ In de MR-beschrijving wordt altijd vermeld wat er geblokkeerd is en waarom:
 ```
 **Niet meegenomen in deze fase:**
 - src/components/ProblematicComponent — [korte uitleg]
-  → Wordt apart opgepakt in css-modules-migration/phase-X-blockers
+  → Wordt apart opgepakt in css-modules/phase-X-blockers
 ```
 
 ---
