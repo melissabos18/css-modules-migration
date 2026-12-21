@@ -103,7 +103,24 @@ De kitchen-sink (`@uncinc/uncinc-react-kitchen-sink`) krijgt een **apart migrati
 
 ## Nieuwe CSS conventions
 
-### 1. Bestandsnaam
+### 1. Classnames-import
+
+Gebruik altijd `cx` als alias voor de `classnames` package. Nooit string concatenatie of template literals voor het combineren van class-namen:
+
+```tsx
+import cx from 'classnames';
+
+// Correct
+<div className={cx(styles.component, layoutClassName)} />
+<button className={cx(styles.base, variantClasses[variant], layoutClassName)} />
+cx(styles.component, loading && styles.isLoading)
+
+// Fout
+<div className={`${styles.component} ${layoutClassName}`} />
+<div className={styles.component + ' ' + layoutClassName} />
+```
+
+### 2. Bestandsnaam
 `style.scss` → `style.module.scss`
 
 ### 2. Root classname: `component` of `base`
@@ -121,7 +138,7 @@ import styles from './style.module.scss';
 **Base + Variant patroon** → basis krijgt `.base`, elke variant krijgt `.component` + variantnaam:
 ```tsx
 // Basis + variant in één component
-<button className={c(styles.base, variantClasses[variant], layoutClassName)} />
+<button className={cx(styles.base, variantClasses[variant], layoutClassName)} />
 
 // style.module.scss:
 .base { /* gedeelde basis-styling voor alle varianten */ }
@@ -181,7 +198,7 @@ interface ComponentProps {
   layoutClassName?: string;
 }
 const MyComponent = ({ layoutClassName }: ComponentProps) => (
-  <div className={c(styles.component, layoutClassName)}>
+  <div className={cx(styles.component, layoutClassName)}>
     ...
   </div>
 );
@@ -252,7 +269,7 @@ const variantClasses: Record<TagVariant, string> = {
   theme: styles.componentTheme,
   label: styles.componentLabel,
 };
-<div className={c(styles.base, variantClasses[variant], layoutClassName)} />
+<div className={cx(styles.base, variantClasses[variant], layoutClassName)} />
 ```
 
 ---
@@ -266,7 +283,7 @@ Omdat de kitchen-sink een apart migratieplan krijgt, maakt elk project **project
 // src/components/Button/index.tsx (project-level wrapper)
 import { Button as KitchenSinkButton } from '@uncinc/uncinc-react-kitchen-sink';
 import styles from './style.module.scss';
-import c from 'classnames';
+import cx from 'classnames';
 
 type ButtonVariant = 'primary' | 'inverted' | 'donation' | 'submit';
 
@@ -277,7 +294,7 @@ interface ButtonProps {
 
 const Button = ({ variant = 'primary', layoutClassName, ...props }: ButtonProps) => (
   <KitchenSinkButton
-    className={c(styles.component, styles[variant], layoutClassName)}
+    className={cx(styles.component, styles[variant], layoutClassName)}
     {...props}
   />
 );
@@ -303,10 +320,10 @@ State-based klassen (`is-loading`, `is-open`, `has-error`, `active`) mogen niet 
 
 ```tsx
 // Oud
-classNames('Button', { 'is-loading': loading, 'is-open': open })
+cx('Button', { 'is-loading': loading, 'is-open': open })
 
 // Nieuw
-classNames(styles.component, loading && styles.isLoading, open && styles.isOpen)
+cx(styles.component, loading && styles.isLoading, open && styles.isOpen)
 ```
 
 ```scss
@@ -333,7 +350,7 @@ const variantClasses: Record<ButtonVariant, string> = {
 };
 
 const Button = ({ variant = 'primary', layoutClassName }: ButtonProps) => (
-  <button className={c(styles.base, variantClasses[variant], layoutClassName)} />
+  <button className={cx(styles.base, variantClasses[variant], layoutClassName)} />
 );
 ```
 
@@ -373,7 +390,7 @@ Als een component een inline `<style>` tag gebruikt met een dynamische selector 
 <div className={`Bubble ${className}`}>
 
 // Nieuw — CSS custom property
-<div className={c(styles.component, layoutClassName)} style={{ '--bubble-color': `#${color}` }}>
+<div className={cx(styles.component, layoutClassName)} style={{ '--bubble-color': `#${color}` }}>
 ```
 
 ```scss

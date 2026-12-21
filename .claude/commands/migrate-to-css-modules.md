@@ -27,6 +27,11 @@ Migreer het huidige project naar CSS Modules. Volg het volledige migratieplan st
   };
   ```
 
+**Classnames:**
+- Gebruik altijd `cx()` voor het combineren van class-namen
+- Import: `import cx from 'classnames'`
+- Nooit string concatenatie of template literals voor classes
+
 **SCSS:**
 - `style.scss` → `style.module.scss`
 - `@import 'assets/variables'` → `@use 'assets/variables' as v`
