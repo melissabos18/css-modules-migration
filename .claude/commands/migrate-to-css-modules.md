@@ -165,6 +165,25 @@ Presenteer bevindingen. Vraag hoe om te gaan met afwijkingen. Vraag goedkeuring 
 Kies het kleinste leaf-component (< 50 regels SCSS, geen kitchen-sink overrides, heeft className prop).
 Migreer dit component volledig. Rapporteer wat je leert. Stop als er complicaties zijn die buiten het plan vallen.
 
+### Per component migreren
+
+Voor elk component:
+1. `style.scss` → `style.module.scss`, import aanpassen
+2. Root classname → `styles.component` (geen varianten) of `styles.base` (wel varianten)
+3. BEM children flatten: `Component__title` → `styles.title`
+4. Nesting voor scoping verwijderen (pseudo-classes en media queries mogen blijven)
+5. `className` prop → `layoutClassName` prop
+6. **Bij varianten:** voeg `variant` prop toe aan JSX + TypeScript type + lookup-object:
+   ```tsx
+   const variantClasses: Record<MyVariant, string> = {
+     primary: styles.componentPrimary,
+     secondary: styles.componentSecondary,
+   };
+   <div className={cx(styles.base, variantClasses[variant], layoutClassName)} />
+   ```
+7. `@use` updaten, variabelen-check, z-index check
+8. Schrijf Jest-test
+
 ### Fase 1 t/m 5
 
 Voer elke fase uit in volgorde. Per fase:
