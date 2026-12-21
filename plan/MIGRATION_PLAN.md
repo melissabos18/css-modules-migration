@@ -605,7 +605,7 @@ Het plan gaat uit van een standaard setup. Scan het project op **afwijkingen van
 | 4 | Keyframe-namen doorgegeven als JS-string (bijv. `element.style.animationName = 'fadeIn'`) | Plan gaat uit van CSS-only animatie-referenties |
 | 5 | Externe npm-libraries (niet lokaal) waarvan CSS overschreven wordt (bijv. react-select, Swiper, Material UI) | Kitchen-sink kan worden aangepast; npm-only packages niet |
 | 6 | Server-Side Rendering (Next.js, Remix) | CSS module class-name hashing werkt anders bij SSR |
-| 7 | Dynamische class-namen samengesteld als strings in JS (bijv. `` `Component--${variant}` ``) | Kan niet 1-op-1 naar `styles[variant]` zonder refactor |
+| 7 | Dynamische class-namen die NIET naar een vaste set varianten te mappen zijn (bijv. class-namen die runtime uit een API komen of door de gebruiker bepaald worden) | Kan niet naar `styles[variant]` zonder refactor — **niet melden:** `${variant}` → variant prop + lookup-object (gedekt), state-booleans als string → `styles.isState` (gedekt), `className` prop geconcateneerd → `layoutClassName` (gedekt), Bootstrap/utility classes → blijven globaal (gedekt) |
 | 8 | CSS `@layer` of `@container` queries | Niet standaard in het plan; scoping-interactie is onbekend |
 | 9 | Meerdere `main.scss`-achtige global entrypoints | Plan gaat uit van één global entrypoint |
 
