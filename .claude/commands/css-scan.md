@@ -36,8 +36,7 @@ Scan het project op de volgende **afwijkingen** (meld alleen wat NIET standaard 
 9. CSS `@layer` of `@container` queries
 10. Meerdere global CSS entrypoints (meer dan één `main.scss`)
 11. `:root`-definities in component SCSS-bestanden
-12. State-klassen als strings in JSX (`{ 'is-loading': loading }`)
-13. Meerdere component-exports uit één bestand
+12. Meerdere component-exports uit één bestand
 
 ## Stap 2: Override-inventaris
 
