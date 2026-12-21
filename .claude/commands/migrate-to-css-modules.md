@@ -151,6 +151,17 @@ Bij elke fout:
 
 ## Stappen
 
+### Fase 0: Voorbereiding
+
+Voeg CSS module type declaratie toe aan `src/custom.d.ts` (of `src/types/custom.d.ts`):
+```ts
+declare module '*.module.scss' {
+  const styles: { [className: string]: string };
+  export default styles;
+}
+```
+Dit is een eenmalige setup-stap per project. Zonder deze declaratie geeft TypeScript een import-fout op `.module.scss` bestanden.
+
 ### Fase 0: Scan
 
 Voer de volledige projectscan uit (zie `/css-scan` voor de volledige instructies):
@@ -183,6 +194,9 @@ Voor elk component:
    ```
 7. `@use` updaten, variabelen-check, z-index check
 8. Schrijf Jest-test
+
+**Bekende beperking — Jest + Node.js v24:**
+Als Jest niet start met `ERR_PACKAGE_PATH_NOT_EXPORTED` in jest-resolve: schakel naar Node.js 18 of 20 via `nvm use 18`. Dit is een pre-existing incompatibiliteit tussen Node.js v24 en jest-resolve, los van de migratie.
 
 ### Fase 1 t/m 5
 
