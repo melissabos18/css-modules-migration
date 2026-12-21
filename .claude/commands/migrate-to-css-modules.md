@@ -168,6 +168,8 @@ Voer de volledige projectscan uit (zie `/css-scan` voor de volledige instructies
 - Scan op afwijkingen van het standaardplan
 - Override-inventaris
 - Dependency-analyse en faseplanning
+- Controleer of het project Playwright heeft (`playwright.config.ts` of `playwright.config.js`). Zo ja: neem vóór de eerste migratie visuele baseline-screenshots van de key pages (zie Fase 1 t/m 5 — stap 3).
+- Controleer of het project bestaande Jest-testbestanden heeft (`.test.tsx`, `.spec.tsx`). Zo niet: sla stap 8 (Jest-test) over — voeg geen testbestanden toe aan een project dat ze niet gebruikt.
 
 Presenteer bevindingen. Vraag hoe om te gaan met afwijkingen. Vraag goedkeuring voor de faseplanning.
 
@@ -193,7 +195,7 @@ Voor elk component:
    <div className={cx(styles.base, variantClasses[variant], layoutClassName)} />
    ```
 7. `@use` updaten, variabelen-check, z-index check
-8. Schrijf Jest-test
+8. Als het project Jest gebruikt: controleer of er al een testbestand bestaat. Zo ja: werk het bij (hernoem `className` naar `layoutClassName` in assertions, regenereer snapshots). Zo niet: schrijf een nieuw testbestand — volg het patroon van bestaande testbestanden in het project.
 
 **Bekende beperking — Jest + Node.js v24:**
 Als Jest niet start met `ERR_PACKAGE_PATH_NOT_EXPORTED` in jest-resolve: schakel naar Node.js 18 of 20 via `nvm use 18`. Dit is een pre-existing incompatibiliteit tussen Node.js v24 en jest-resolve, los van de migratie.
@@ -202,9 +204,9 @@ Als Jest niet start met `ERR_PACKAGE_PATH_NOT_EXPORTED` in jest-resolve: schakel
 
 Voer elke fase uit in volgorde. Per fase:
 1. Vraag toestemming voor branch aanmaken → wacht op ja
-2. Migreer alle componenten van die fase — geen toestemming nodig per component
-3. Schrijf Jest-test per component — geen toestemming nodig
-4. Verifieer visueel (browser + DevTools) — geen toestemming nodig
+2. Als Playwright aanwezig is en dit Fase 1 is: neem eerst visuele baseline-screenshots (`npx playwright test --reporter=html` of vergelijkbaar, afhankelijk van de projectconfiguratie)
+3. Migreer alle componenten van die fase — geen toestemming nodig per component
+4. Verifieer visueel (browser + DevTools); als Playwright aanwezig is: vergelijk screenshots met baseline — geen toestemming nodig
 5. Vraag toestemming voor pushen → wacht op ja
 6. Vraag toestemming voor MR aanmaken → maak MR aan via `glab mr create` met concrete beschrijving
 7. Wacht tot gebruiker de MR gemerged heeft of groen licht geeft voor de volgende fase
