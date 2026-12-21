@@ -798,6 +798,19 @@ Het plan is bedoeld om fouten te voorkomen, maar als er toch iets breekt geldt d
 
 Meld alleen wat actie vereist van de gebruiker. Bevindingen zonder actie (bijv. extra exports die de migratie niet raken, type-only imports, niet-gemigreerde bestanden die ongewijzigd blijven) worden stilletjes verwerkt of overgeslagen — niet gerapporteerd.
 
+Stel vragen altijd met een concreet voorstel zodat de gebruiker met **ja** of **nee** kan antwoorden. Bij een echte keuze: genummerde opties zodat de gebruiker met **1** of **2** kan antwoorden:
+
+```
+// Voorkeur — ja/nee
+Voorstel: [beschrijving aanpak]. Akkoord? (ja/nee)
+
+// Bij een echte keuze
+1. [optie A]
+2. [optie B]
+```
+
+Nooit open vragen stellen zoals "Hoe wil je hiermee omgaan?" zonder een aanbeveling mee te geven.
+
 ### Communicatieprotocol bij fouten
 
 **Stap 1 — Meld de fout direct:**

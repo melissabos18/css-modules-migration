@@ -120,6 +120,8 @@ glab auth login
 
 Meld alleen wat actie vereist van de gebruiker. Bevindingen zonder actie worden stilletjes verwerkt — niet gerapporteerd.
 
+Stel vragen altijd met een concreet voorstel zodat de gebruiker met **ja** of **nee** kan antwoorden. Bij een echte keuze: genummerde opties zodat de gebruiker met **1** of **2** kan antwoorden. Nooit open vragen stellen zonder aanbeveling.
+
 ## Foutafhandeling
 
 Bij elke fout:
