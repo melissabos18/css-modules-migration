@@ -17,7 +17,8 @@ Het plan gaat uit van:
 - SCSS variabelen en mixins in `src/styles/assets/`
 - Global CSS in `main.scss`
 - `@uncinc/uncinc-react-kitchen-sink` als externe component-library
-- `@import` voor variabelen (wordt omgezet naar `@use`)
+- `@import` voor variabelen (wordt omgezet naar `@use 'assets/variables' as v` bij migratie van dat bestand)
+- `@use 'assets/variables' as *` — wordt omgezet naar `as v` bij migratie van dat bestand, niet retroactief. Niet melden als afwijking.
 - `@keyframes` in component-bestanden (wordt lokaal gescoopt)
 - Class-gebaseerde theming (wordt omgezet naar CSS custom properties)
 - Descendant-selectors op kitchen-sink classes (wordt opgelost via variant props)
