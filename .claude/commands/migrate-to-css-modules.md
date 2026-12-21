@@ -83,7 +83,8 @@ Doe git-acties in deze volgorde:
 2. Per fase: controleer of de vorige fase-branch al gemerged is:
    - Gemerged → tak af vanaf `feature/css-modules`
    - Nog niet gemerged → vraag: "Tak ik af vanaf de vorige fase-branch of wil je eerst mergen?"
-3. Branches: `feature/css-modules/phase-0-scan`, `feature/css-modules/phase-0-dry-run`, `feature/css-modules/phase-1-leaf-components`, `feature/css-modules/phase-2-kitchen-sink-wrappers`, `feature/css-modules/phase-3-composite-components`, `feature/css-modules/phase-4-implementations`, `feature/css-modules/phase-5-cleanup`
+3. Branches: `feature/css-modules-phase-0-scan`, `feature/css-modules-phase-0-dry-run`, `feature/css-modules-phase-1-leaf-components`, `feature/css-modules-phase-2-kitchen-sink-wrappers`, `feature/css-modules-phase-3-composite-components`, `feature/css-modules-phase-4-implementations`, `feature/css-modules-phase-5-cleanup`
+   Let op: fase-branches gebruiken koppeltekens, geen slash na `feature/css-modules` — Git staat geen branch toe als een andere branch dezelfde naam als prefix gebruikt.
 4. Push altijd eerst, maak daarna de MR aan via `glab mr create` — altijd na toestemming van de gebruiker
 
 ## MR aanmaken
@@ -103,7 +104,7 @@ Maak de MR aan met:
 glab mr create \
   --title "..." \
   --description "..." \
-  --source-branch "feature/css-modules/phase-X-naam" \
+  --source-branch "feature/css-modules-phase-X-naam" \
   --target-branch "feature/css-modules" \
   --no-editor
 ```
