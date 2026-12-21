@@ -116,6 +116,10 @@ brew install glab
 glab auth login
 ```
 
+## Communicatie
+
+Meld alleen wat actie vereist van de gebruiker. Bevindingen zonder actie worden stilletjes verwerkt — niet gerapporteerd.
+
 ## Foutafhandeling
 
 Bij elke fout:

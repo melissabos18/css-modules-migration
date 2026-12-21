@@ -794,6 +794,10 @@ Het plan is bedoeld om fouten te voorkomen, maar als er toch iets breekt geldt d
 
 ---
 
+### Communicatieprotocol — algemeen
+
+Meld alleen wat actie vereist van de gebruiker. Bevindingen zonder actie (bijv. extra exports die de migratie niet raken, type-only imports, niet-gemigreerde bestanden die ongewijzigd blijven) worden stilletjes verwerkt of overgeslagen — niet gerapporteerd.
+
 ### Communicatieprotocol bij fouten
 
 **Stap 1 — Meld de fout direct:**
