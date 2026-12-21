@@ -79,11 +79,11 @@ Migreer het huidige project naar CSS Modules. Volg het volledige migratieplan st
 
 Doe git-acties in deze volgorde:
 
-1. Vraag: "Mag ik de centrale branch `css-modules` aanmaken vanaf `develop`?"
+1. Vraag: "Mag ik de centrale branch `feature/css-modules` aanmaken vanaf `develop`?"
 2. Per fase: controleer of de vorige fase-branch al gemerged is:
-   - Gemerged → tak af vanaf `css-modules`
+   - Gemerged → tak af vanaf `feature/css-modules`
    - Nog niet gemerged → vraag: "Tak ik af vanaf de vorige fase-branch of wil je eerst mergen?"
-3. Branches: `css-modules/phase-0-scan`, `css-modules/phase-0-dry-run`, `css-modules/phase-1-leaf-components`, `css-modules/phase-2-kitchen-sink-wrappers`, `css-modules/phase-3-composite-components`, `css-modules/phase-4-implementations`, `css-modules/phase-5-cleanup`
+3. Branches: `feature/css-modules/phase-0-scan`, `feature/css-modules/phase-0-dry-run`, `feature/css-modules/phase-1-leaf-components`, `feature/css-modules/phase-2-kitchen-sink-wrappers`, `feature/css-modules/phase-3-composite-components`, `feature/css-modules/phase-4-implementations`, `feature/css-modules/phase-5-cleanup`
 4. Push altijd eerst, maak daarna de MR aan via `glab mr create` — altijd na toestemming van de gebruiker
 
 ## MR aanmaken
@@ -103,8 +103,8 @@ Maak de MR aan met:
 glab mr create \
   --title "..." \
   --description "..." \
-  --source-branch "css-modules/phase-X-naam" \
-  --target-branch "css-modules" \
+  --source-branch "feature/css-modules/phase-X-naam" \
+  --target-branch "feature/css-modules" \
   --no-editor
 ```
 
