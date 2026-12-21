@@ -593,6 +593,7 @@ Het plan gaat uit van een standaard setup. Scan het project op **afwijkingen van
 - `@keyframes` in component-bestanden (bekend — wordt lokaal gescoopt)
 - Class-gebaseerde theming met descendant-selectors (bekend — wordt omgezet naar CSS custom properties)
 - Descendant-selectors op kitchen-sink classes (bekend — wordt opgelost via variant props of wrappers)
+- Bootstrap (of andere CSS framework) utility classes in JSX — deze blijven globaal, geen migratie nodig, geen vraag stellen
 
 **Scan wél op deze afwijkingen:**
 
@@ -606,8 +607,7 @@ Het plan gaat uit van een standaard setup. Scan het project op **afwijkingen van
 | 6 | Server-Side Rendering (Next.js, Remix) | CSS module class-name hashing werkt anders bij SSR |
 | 7 | Dynamische class-namen samengesteld als strings in JS (bijv. `` `Component--${variant}` ``) | Kan niet 1-op-1 naar `styles[variant]` zonder refactor |
 | 8 | CSS `@layer` of `@container` queries | Niet standaard in het plan; scoping-interactie is onbekend |
-| 9 | Globale utility classes zwaar in gebruik in JSX (bijv. Bootstrap `.d-flex`, `.row`, `.col`) | Plan laat globale utilities ongemoeid maar de interactie met modules moet besproken worden |
-| 10 | Meerdere `main.scss`-achtige global entrypoints | Plan gaat uit van één global entrypoint |
+| 9 | Meerdere `main.scss`-achtige global entrypoints | Plan gaat uit van één global entrypoint |
 
 **Na de scan:** Rapporteer alleen de afwijkingen die je gevonden hebt. Vraag de gebruiker per gevonden afwijking: *"Dit valt buiten het standaardplan — hoe wil je hiermee omgaan?"* Verwerk de antwoorden vóórdat je begint met Fase 0.5.
 

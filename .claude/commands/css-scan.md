@@ -21,6 +21,7 @@ Het plan gaat uit van:
 - `@keyframes` in component-bestanden (wordt lokaal gescoopt)
 - Class-gebaseerde theming (wordt omgezet naar CSS custom properties)
 - Descendant-selectors op kitchen-sink classes (wordt opgelost via variant props)
+- Bootstrap (of andere CSS framework) utility classes in JSX — deze blijven globaal, geen migratie nodig
 
 Scan het project op de volgende **afwijkingen** (meld alleen wat NIET standaard is):
 
@@ -32,11 +33,10 @@ Scan het project op de volgende **afwijkingen** (meld alleen wat NIET standaard 
 6. Server-Side Rendering (Next.js, Remix)
 7. Dynamische class-namen samengesteld als strings in JS (bijv. `` `Component--${variant}` ``)
 8. CSS `@layer` of `@container` queries
-9. Globale utility classes zwaar in gebruik in JSX (bijv. Bootstrap `.d-flex`, `.row`, `.col`)
-10. Meerdere global CSS entrypoints (meer dan één `main.scss`)
-11. `:root`-definities in component SCSS-bestanden
-12. State-klassen als strings in JSX (`{ 'is-loading': loading }`)
-13. Meerdere component-exports uit één bestand
+9. Meerdere global CSS entrypoints (meer dan één `main.scss`)
+10. `:root`-definities in component SCSS-bestanden
+11. State-klassen als strings in JSX (`{ 'is-loading': loading }`)
+12. Meerdere component-exports uit één bestand
 
 ## Stap 2: Override-inventaris
 
