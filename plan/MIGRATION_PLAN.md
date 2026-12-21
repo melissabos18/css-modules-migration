@@ -306,10 +306,7 @@ State-based klassen (`is-loading`, `is-open`, `has-error`, `active`) mogen niet 
 classNames('Button', { 'is-loading': loading, 'is-open': open })
 
 // Nieuw
-classNames(styles.component, {
-  [styles.isLoading]: loading,
-  [styles.isOpen]: open,
-})
+classNames(styles.component, loading && styles.isLoading, open && styles.isOpen)
 ```
 
 ```scss
@@ -361,6 +358,32 @@ Als een component-SCSS-bestand `:root { --mijn-var: waarde; }` definieert, wordt
 ```
 
 Scan bij de projectscan (Fase 0) alle component-SCSS-bestanden op `:root`-definities en verplaats ze.
+
+---
+
+### Inline `<style>` tags met API-gedreven waarden → CSS custom property
+
+Als een component een inline `<style>` tag gebruikt met een dynamische selector op basis van een API-waarde (bijv. een `partnerSlug` of `color` uit een CMS), kan dit niet naar een vaste variant set worden gemapped.
+
+**Oplossing:** vervang de inline `<style>` tag door een CSS custom property via het `style` attribuut:
+
+```jsx
+// Oud — inline style tag met dynamische selector
+<style>{`.Bubble.${className} { background-color: #${color}; }`}</style>
+<div className={`Bubble ${className}`}>
+
+// Nieuw — CSS custom property
+<div className={c(styles.component, layoutClassName)} style={{ '--bubble-color': `#${color}` }}>
+```
+
+```scss
+/* style.module.scss */
+.component {
+  background-color: var(--bubble-color);
+}
+```
+
+De inline `<style>` tag en de aparte `className`-prop vervallen daarmee volledig.
 
 ---
 

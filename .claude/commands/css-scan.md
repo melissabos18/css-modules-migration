@@ -32,11 +32,12 @@ Scan het project op de volgende **afwijkingen** (meld alleen wat NIET standaard 
 5. Externe npm-libraries (niet lokaal) waarvan CSS overschreven wordt (bijv. react-select, Swiper, Material UI)
 6. Server-Side Rendering (Next.js, Remix)
 7. Dynamische class-namen die NIET naar een vaste set varianten te mappen zijn (bijv. class-namen die runtime uit een API komen of door de gebruiker bepaald worden). **Niet melden:** `${variant}` → variant prop + lookup-object (gedekt), state-booleans als string → `styles.isState` (gedekt), `className` prop geconcateneerd → `layoutClassName` (gedekt), Bootstrap/utility classes als string → blijven globaal (gedekt)
-8. CSS `@layer` of `@container` queries
-9. Meerdere global CSS entrypoints (meer dan één `main.scss`)
-10. `:root`-definities in component SCSS-bestanden
-11. State-klassen als strings in JSX (`{ 'is-loading': loading }`)
-12. Meerdere component-exports uit één bestand
+8. Inline `<style>` tags in componenten met dynamische selectors op basis van API-waarden (bijv. `.Bubble.${partnerSlug} { background-color: ... }`) — oplossing gedekt: CSS custom property via `style={{ '--var': value }}`. Meld als gevonden maar stel geen vraag.
+9. CSS `@layer` of `@container` queries
+10. Meerdere global CSS entrypoints (meer dan één `main.scss`)
+11. `:root`-definities in component SCSS-bestanden
+12. State-klassen als strings in JSX (`{ 'is-loading': loading }`)
+13. Meerdere component-exports uit één bestand
 
 ## Stap 2: Override-inventaris
 

@@ -43,7 +43,7 @@ Migreer het huidige project naar CSS Modules. Volg het volledige migratieplan st
 
 **State-klassen:**
 - Niet als string: `{ 'is-loading': loading }`
-- Altijd via module: `{ [styles.isLoading]: loading }`
+- Altijd via module: `loading && styles.isLoading`
 
 **:root in component-bestanden:**
 - Verplaatsen naar `main.scss`
