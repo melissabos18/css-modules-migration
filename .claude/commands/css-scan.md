@@ -22,8 +22,10 @@ Het plan gaat uit van:
 - Class-gebaseerde theming (wordt omgezet naar CSS custom properties)
 - Descendant-selectors op kitchen-sink classes (wordt opgelost via variant props)
 - Bootstrap (of andere CSS framework) utility classes in JSX — deze blijven globaal, geen migratie nodig
+- Inline `<style>` tags met dynamische API-waarden — oplossing gedekt: CSS custom property via `style={{ '--var': value }}`, stilletjes oplossen tijdens migratie
+- Dynamische class-namen die naar een vaste set te mappen zijn (`${variant}`, state-booleans, `className` prop) — gedekt door het plan, stilletjes oplossen
 
-Scan het project op de volgende **afwijkingen** (meld alleen wat NIET standaard is):
+Scan het project op de volgende **afwijkingen** (meld alleen wat een beslissing vereist van de gebruiker):
 
 1. CSS-in-JS (styled-components, emotion) gemengd met SCSS
 2. Tailwind utility classes in JSX naast SCSS
@@ -31,12 +33,11 @@ Scan het project op de volgende **afwijkingen** (meld alleen wat NIET standaard 
 4. Keyframe-namen doorgegeven als JS-string (bijv. `element.style.animationName = 'fadeIn'`)
 5. Externe npm-libraries (niet lokaal) waarvan CSS overschreven wordt (bijv. react-select, Swiper, Material UI)
 6. Server-Side Rendering (Next.js, Remix)
-7. Dynamische class-namen die NIET naar een vaste set varianten te mappen zijn (bijv. class-namen die runtime uit een API komen of door de gebruiker bepaald worden). **Niet melden:** `${variant}` → variant prop + lookup-object (gedekt), state-booleans als string → `styles.isState` (gedekt), `className` prop geconcateneerd → `layoutClassName` (gedekt), Bootstrap/utility classes als string → blijven globaal (gedekt)
-8. Inline `<style>` tags in componenten met dynamische selectors op basis van API-waarden (bijv. `.Bubble.${partnerSlug} { background-color: ... }`) — oplossing gedekt: CSS custom property via `style={{ '--var': value }}`. Meld als gevonden maar stel geen vraag.
-9. CSS `@layer` of `@container` queries
-10. Meerdere global CSS entrypoints (meer dan één `main.scss`)
-11. `:root`-definities in component SCSS-bestanden
-12. Meerdere component-exports uit één bestand
+7. Dynamische class-namen die NIET naar een vaste set varianten te mappen zijn (bijv. class-namen gegenereerd vanuit een externe data-structuur die niet als enum te definiëren is)
+8. CSS `@layer` of `@container` queries
+9. Meerdere global CSS entrypoints (meer dan één `main.scss`)
+10. `:root`-definities in component SCSS-bestanden
+11. Meerdere component-exports uit één bestand
 
 ## Stap 2: Override-inventaris
 
